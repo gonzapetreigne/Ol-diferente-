@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabah Al Ward - OLÉ DIFERENTE</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/tienda.css?v=10">
+    <link rel="stylesheet" href="../css/producto.css?v=10">
+    <link rel="stylesheet" href="../css/cart.css?v=10">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header></header>
+    <div class="container">
+        <a href="../tienda.html" class="back-to-shop">
+            <i data-lucide="arrow-left"></i> VOLVER A LA TIENDA
+        </a>
+        <div class="product-detail-container" data-name="Sabah Al Ward">
+            <div class="product-detail-image-wrapper">
+                <img src="../img/fragancias/Sabah Al Ward.jpg" alt="Sabah Al Ward" class="product-detail-image">
+            </div>
+            <div class="product-detail-info">
+                <span class="detail-gender">GÉNERO: FEMENINA · AL WATANIAH</span>
+                <h1 class="detail-title">Sabah Al Ward</h1>
+                <p class="detail-description">
+                    Un elixir árabe magnético y sofisticado de la casa Al Wataniah. Sabah Al Ward abre con un destello picante y luminoso de pimienta rosa y mandarina, dando paso a un corazón sensual de vaina de cacao, flor de azahar y jazmín sambac. Su fondo cremoso de vainilla, haba tonka y pachulí envuelve la piel con una estela intensa, elegante y absolutamente inolvidable.
+                </p>
+                <div class="detail-price-container" style="margin-bottom: 25px;">
+                    <span class="detail-price" style="font-size: 32px; font-weight: 700; color: var(--text-primary);">$72.000</span>
+                    <span class="detail-size-label" style="font-size: 14px; color: var(--text-secondary); margin-left: 10px;">/ 100 ml</span>
+                </div>
+
+                <!-- Pirámide Olfativa -->
+                <div class="visual-notes">
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>NOTAS DE SALIDA</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Pimienta rosa.jpg" alt="Pimienta Rosa"></div>
+                                <span class="ingredient-name">Pimienta Rosa</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Mandarina.jpg" alt="Mandarina"></div>
+                                <span class="ingredient-name">Mandarina</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>CORAZÓN</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Cáscara de cacao.jpg" alt="Vaina de Cacao"></div>
+                                <span class="ingredient-name">Vaina de Cacao</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Azahar.jpg" alt="Flor de Azahar"></div>
+                                <span class="ingredient-name">Flor de Azahar</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Jazmín.jpg" alt="Jazmín"></div>
+                                <span class="ingredient-name">Jazmín</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>BASE</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Vainilla.jpg" alt="Vainilla"></div>
+                                <span class="ingredient-name">Vainilla</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Haba Tonka.jpg" alt="Haba Tonka"></div>
+                                <span class="ingredient-name">Haba Tonka</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Pachulí.jpg" alt="Pachulí"></div>
+                                <span class="ingredient-name">Pachulí</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordes Principales -->
+                <div class="accords-container">
+                    <h3 class="accords-title">Acordes Principales</h3>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Avainillado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 100%; background: #f3e5ab;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Floral Blanco</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 95%; background: #f9ebea;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Dulce</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 90%; background: #c0392b;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cacao</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 85%; background: #7b4b2a;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cálido Especiado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 75%; background: #d35400;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cítrico</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 60%; background: #f39c12;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Ocasiones de Uso Recomendadas -->
+                <div class="occasions-section" style="margin-top: 35px; padding-top: 25px; border-top: 1px solid var(--border-color);">
+                    <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-primary); margin-bottom: 18px; font-weight: 700;">
+                        <i data-lucide="compass" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px; color: var(--accent-color, #c5a059);"></i>
+                        Ocasiones de Uso Recomendadas
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 15px;">
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="flame" style="width: 20px; height: 20px; color: #e74c3c; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Citas Románticas</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Seductor y magnético</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="moon" style="width: 20px; height: 20px; color: #c5a059; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Noches y Fiestas</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Estela impactante</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="award" style="width: 20px; height: 20px; color: #f39c12; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Eventos Especiales</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Elegancia oriental</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="sparkles" style="width: 20px; height: 20px; color: #f5b7b1; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Otoño e Invierno</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Calidez adictiva</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles de Compra -->
+                <div class="purchase-controls" style="margin-top: 30px; display: flex; gap: 15px; align-items: center;">
+                    <input type="number" class="quantity-selector" value="1" min="1" style="width: 70px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); text-align: center;">
+                    <button class="add-to-cart-btn" style="flex-grow: 1; padding: 18px 40px; font-size: 16px;">AGREGAR AL CARRITO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer></footer>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js?v=10"></script>
+    <script src="../js/product_manager.js?v=4"></script>
+    <script src="../js/cart.js?v=2"></script>
+</body>
+</html>

@@ -57,7 +57,14 @@ const ALIASES = {
     'shaheen gold': 'lattafa pride shaheen gold',
     'amalia': 'risala amalia',
     'the kindoom': 'lattafa the kingdom',
-    'the kingdom': 'lattafa the kingdom'
+    'the kingdom': 'lattafa the kingdom',
+    'velvet petals': 'vs velvet petals',
+    'victoria\'s secret velvet petals': 'vs velvet petals',
+    'love addict': 'vs love addict',
+    'victoria\'s secret love addict': 'vs love addict',
+    'amber romance': 'vs amber romance',
+    'victoria\'s secret amber romance': 'vs amber romance',
+    'al wataniah sabah al ward': 'sabah al ward'
 };
 
 async function downloadFromGoogleDrive(fileId) {

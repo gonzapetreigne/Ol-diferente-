@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Amber Romance - OLÉ DIFERENTE</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/tienda.css?v=10">
+    <link rel="stylesheet" href="../css/producto.css?v=10">
+    <link rel="stylesheet" href="../css/cart.css?v=10">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header></header>
+    <div class="container">
+        <a href="../tienda.html" class="back-to-shop">
+            <i data-lucide="arrow-left"></i> VOLVER A LA TIENDA
+        </a>
+        <div class="product-detail-container" data-name="VS Amber Romance">
+            <div class="product-detail-image-wrapper">
+                <img src="../img/fragancias/Body splash Amber Romance.jpg" alt="VS Amber Romance" class="product-detail-image">
+            </div>
+            <div class="product-detail-info">
+                <span class="detail-gender">GÉNERO: FEMENINO · BODY SPLASH</span>
+                <h1 class="detail-title">VS Amber Romance</h1>
+                <p class="detail-description">
+                    Profunda, cálida y seductora. Amber Romance es uno de los clásicos más sensuales y envolventes de Victoria's Secret. Fusiona la intensidad dorada del ámbar y la cremosidad de la crème brûlée de vainilla con un matiz jugoso de cereza negra y sándalo, dejando una estela dulce, elegante y adictiva.
+                </p>
+                <div class="detail-price-container" style="margin-bottom: 25px;">
+                    <span class="detail-price" style="font-size: 32px; font-weight: 700; color: var(--text-primary);">$52.000</span>
+                    <span class="detail-size-label" style="font-size: 14px; color: var(--text-secondary); margin-left: 10px;">/ 250 ml</span>
+                </div>
+
+                <!-- Pirámide Olfativa -->
+                <div class="visual-notes">
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>NOTAS DE SALIDA</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Cereza negra.jpg" alt="Cereza Negra"></div>
+                                <span class="ingredient-name">Cereza Negra</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Albaricoque.jpg" alt="Albaricoque"></div>
+                                <span class="ingredient-name">Albaricoque</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>CORAZÓN</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Crème brûlée.jpg" alt="Crème Brûlée"></div>
+                                <span class="ingredient-name">Crème Brûlée</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Manzanilla.jpg" alt="Manzanilla"></div>
+                                <span class="ingredient-name">Manzanilla</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/sábila.jpg" alt="Sábila (Aloe Vera)"></div>
+                                <span class="ingredient-name">Sábila (Aloe Vera)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>BASE</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Ámbar.jpg" alt="Ámbar"></div>
+                                <span class="ingredient-name">Ámbar</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Vainilla.jpg" alt="Vainilla"></div>
+                                <span class="ingredient-name">Vainilla</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Sándalo.jpg" alt="Sándalo"></div>
+                                <span class="ingredient-name">Sándalo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordes Principales -->
+                <div class="accords-container">
+                    <h3 class="accords-title">Acordes Principales</h3>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Ámbar</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 100%; background: #d68910;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Avainillado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 95%; background: #f3e5ab;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Dulce</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 90%; background: #e67e22;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cremoso</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 80%; background: #f5cba7;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Atalcado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 65%; background: #e6ccb3;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Ocasiones de Uso Recomendadas -->
+                <div class="occasions-section" style="margin-top: 35px; padding-top: 25px; border-top: 1px solid var(--border-color);">
+                    <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-primary); margin-bottom: 18px; font-weight: 700;">
+                        <i data-lucide="compass" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px; color: var(--accent-color, #c5a059);"></i>
+                        Ocasiones de Uso Recomendadas
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 15px;">
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="moon" style="width: 20px; height: 20px; color: #f5b041; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Noches y Citas</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Sensual y cálido</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="flame" style="width: 20px; height: 20px; color: #e67e22; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Climas Frescos</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Efecto abrazador</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="sparkles" style="width: 20px; height: 20px; color: #d4af37; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Salidas y Cenas</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Elegancia dulce</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="sunset" style="width: 20px; height: 20px; color: #dc7633; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Tarde y Noche</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Estela duradera</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles de Compra -->
+                <div class="purchase-controls" style="margin-top: 30px; display: flex; gap: 15px; align-items: center;">
+                    <input type="number" class="quantity-selector" value="1" min="1" style="width: 70px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); text-align: center;">
+                    <button class="add-to-cart-btn" style="flex-grow: 1; padding: 18px 40px; font-size: 16px;">AGREGAR AL CARRITO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer></footer>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js?v=10"></script>
+    <script src="../js/product_manager.js?v=4"></script>
+    <script src="../js/cart.js?v=2"></script>
+</body>
+</html>
