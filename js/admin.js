@@ -9,6 +9,8 @@ class AdminPanel {
         this.inventoryList = [];
         this.christmasLiveMode = 0;
         this.selectedChristmasPreset = 1;
+        this.isSyncingCatalog = false;
+        this.lastSyncStatus = null;
         this.init();
     }
 
@@ -486,10 +488,11 @@ class AdminPanel {
                         </p>
                     </div>
                     <div>
-                        <a href="https://github.com/gonzapetreigne/Ol-diferente-/actions/workflows/sync-catalog.yml" target="_blank" rel="noopener noreferrer" class="btn-sync-action">
-                            <i data-lucide="play"></i>
-                            <span>Ejecutar Sincronización en la Nube</span>
-                        </a>
+                        <button type="button" id="btn-trigger-cloud-sync" class="btn-sync-action ${this.isSyncingCatalog ? 'is-syncing' : ''}" onclick="adminPanel.triggerCloudSync()" ${this.isSyncingCatalog ? 'disabled' : ''}>
+                            <i data-lucide="${this.isSyncingCatalog ? 'refresh-cw' : 'play'}"></i>
+                            <span>${this.isSyncingCatalog ? 'Sincronizando...' : 'Ejecutar Sincronización en la Nube'}</span>
+                        </button>
+                        <div id="cloud-sync-status" class="sync-status-msg ${this.lastSyncStatus ? this.lastSyncStatus.type : ''}" style="display: ${this.lastSyncStatus ? 'block' : 'none'};">${this.lastSyncStatus ? this.lastSyncStatus.message : ''}</div>
                     </div>
                 </div>
             </div>
@@ -582,6 +585,133 @@ class AdminPanel {
         const filtered = this.inventoryList.filter(item => item.name.toLowerCase().includes(q));
         tbody.innerHTML = this.generateInventoryRows(filtered);
         if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    setSyncUI(isSyncing, statusType = null, statusMessage = null) {
+        this.isSyncingCatalog = isSyncing;
+        if (statusType && statusMessage) {
+            this.lastSyncStatus = { type: statusType, message: statusMessage };
+        }
+
+        const btn = document.getElementById('btn-trigger-cloud-sync');
+        if (btn) {
+            btn.disabled = isSyncing;
+            btn.classList.toggle('is-syncing', isSyncing);
+            btn.innerHTML = `
+                <i data-lucide="${isSyncing ? 'refresh-cw' : 'play'}"></i>
+                <span>${isSyncing ? 'Sincronizando...' : 'Ejecutar Sincronización en la Nube'}</span>
+            `;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        const statusEl = document.getElementById('cloud-sync-status');
+        if (statusEl && this.lastSyncStatus) {
+            statusEl.className = `sync-status-msg ${this.lastSyncStatus.type}`;
+            statusEl.textContent = this.lastSyncStatus.message;
+            statusEl.style.display = 'block';
+        }
+    }
+
+    async triggerCloudSync() {
+        if (this.isSyncingCatalog) return;
+        if (!window.supabase) {
+            alert('Supabase no está inicializado.');
+            return;
+        }
+
+        this.setSyncUI(true, 'info', 'Conectando con la nube para iniciar la sincronización...');
+
+        try {
+            const { data: { session } } = await window.supabase.auth.getSession();
+            if (!session?.access_token) {
+                throw new Error('Tu sesión expiró. Volvé a iniciar sesión con la cuenta de administrador.');
+            }
+
+            const { data, error } = await window.supabase.functions.invoke('trigger-catalog-sync', {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${session.access_token}`
+                }
+            });
+
+            if (error) {
+                let errMsg = error.message || 'No se pudo iniciar la sincronización.';
+                try {
+                    if (error.context && typeof error.context.json === 'function') {
+                        const errBody = await error.context.json();
+                        if (errBody?.error) errMsg = errBody.error;
+                    }
+                } catch (_) {
+                    // ignore body parsing error
+                }
+                throw new Error(errMsg);
+            }
+
+            if (!data?.ok) {
+                throw new Error(data?.error || 'Respuesta inesperada del servidor.');
+            }
+
+            const triggeredAtMs = data.triggeredAt ? new Date(data.triggeredAt).getTime() : Date.now();
+            this.setSyncUI(
+                true,
+                'info',
+                'Sincronización iniciada en la nube. Leyendo planilla de Google Drive y actualizando catálogo...'
+            );
+
+            await this.pollSyncRunStatus(triggeredAtMs);
+        } catch (err) {
+            console.error('Error triggering cloud sync:', err);
+            this.setSyncUI(false, 'error', `Error al sincronizar: ${err.message || err}`);
+        }
+    }
+
+    async pollSyncRunStatus(triggeredAtMs) {
+        const maxAttempts = 18; // ~90 segundos
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 5000));
+            try {
+                const res = await fetch(
+                    'https://api.github.com/repos/gonzapetreigne/Ol-diferente-/actions/workflows/sync-catalog.yml/runs?per_page=5',
+                    { headers: { Accept: 'application/vnd.github+json' } }
+                );
+                if (!res.ok) continue;
+
+                const payload = await res.json();
+                const run = (payload.workflow_runs || []).find(
+                    r => new Date(r.created_at).getTime() >= triggeredAtMs - 15000
+                );
+
+                if (!run) continue;
+
+                if (run.status === 'completed') {
+                    if (run.conclusion === 'success') {
+                        this.lastSyncStatus = {
+                            type: 'success',
+                            message: '¡Catálogo sincronizado con éxito! El stock ya está actualizado y los precios nuevos se publicarán en la web en ~1 minuto.'
+                        };
+                        this.isSyncingCatalog = false;
+                        await this.loadCatalog();
+                        return;
+                    } else {
+                        this.setSyncUI(
+                            false,
+                            'error',
+                            `La sincronización finalizó con estado "${run.conclusion}". Revisá la planilla de Drive e intentá nuevamente.`
+                        );
+                        return;
+                    }
+                }
+            } catch (_) {
+                // Si falla la consulta de estado por red/rate-limit, seguimos reintentando
+            }
+        }
+
+        this.isSyncingCatalog = false;
+        this.lastSyncStatus = {
+            type: 'success',
+            message: 'Sincronización enviada a la nube correctamente. Los cambios de precios y stock se aplicarán en unos instantes.'
+        };
+        await this.loadCatalog();
     }
 
     renderChristmasView() {
