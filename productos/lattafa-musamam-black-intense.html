@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lattafa Musamam Black Intense - OLÉ DIFERENTE</title>
+    <meta name="referrer" content="no-referrer">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/tienda.css?v=10">
+    <link rel="stylesheet" href="../css/producto.css?v=10">
+    <link rel="stylesheet" href="../css/cart.css?v=10">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header></header>
+    <div class="container">
+        <a href="../tienda.html" class="back-to-shop">
+            <i data-lucide="arrow-left"></i> VOLVER A LA TIENDA
+        </a>
+        <div class="product-detail-container is-preorder" data-name="Lattafa Musamam Black Intense">
+            <div class="product-detail-image-wrapper">
+                <img src="../img/fragancias/Lattafa Musamam Black Intense.jpg" alt="Lattafa Musamam Black Intense" class="product-detail-image">
+            </div>
+            <div class="product-detail-info">
+                <span class="detail-gender">GÉNERO: MASCULINA · LATTAFA</span>
+                <h1 class="detail-title">Lattafa Musamam Black Intense</h1>
+                <p class="detail-description">
+                    Oscuro, magnético y de carácter envolvente. Musamam Black Intense de Lattafa abre con un acorde aromático y especiado de lavanda, nuez moscada, salvia y bergamota, evolucionando hacia un corazón amaderado y sofisticado de cedro, geranio, Rosyfolia y lirio de los valles. Su fondo profundo de cacao ambarado (Cocoapulse™), haba tonka, arce, Ambrofix™ y pachulí deja una estela cálida, seductora y sumamente adictiva.
+                </p>
+                <div class="detail-price-container" style="margin-bottom: 25px;">
+                    <span class="detail-price" style="font-size: 32px; font-weight: 700; color: var(--text-primary);">$97.000</span>
+                    <span class="detail-size-label" style="font-size: 14px; color: var(--text-secondary); margin-left: 10px;">/ 100 ml</span>
+                </div>
+
+                <!-- Pirámide Olfativa -->
+                <div class="visual-notes">
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>NOTAS DE SALIDA</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Lavanda.jpg" alt="Lavanda"></div>
+                                <span class="ingredient-name">Lavanda</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Nuez moscada.jpg" alt="Nuez Moscada"></div>
+                                <span class="ingredient-name">Nuez Moscada</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Salvia.jpg" alt="Salvia"></div>
+                                <span class="ingredient-name">Salvia</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Bergamota.jpg" alt="Bergamota"></div>
+                                <span class="ingredient-name">Bergamota</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>CORAZÓN</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Cedro.jpg" alt="Cedro"></div>
+                                <span class="ingredient-name">Cedro</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Geranio.jpg" alt="Geranio"></div>
+                                <span class="ingredient-name">Geranio</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Rosa.jpg" alt="Rosa"></div>
+                                <span class="ingredient-name">Rosa</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Lirio de los valles.jpg" alt="Lirio de los Valles"></div>
+                                <span class="ingredient-name">Lirio de los Valles</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pyramid-section">
+                        <div class="pyramid-header"><span>BASE</span></div>
+                        <div class="pyramid-grid">
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/copoazú (cacao blanco).jpg" alt="Cacao"></div>
+                                <span class="ingredient-name">Cacao</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Haba Tonka.jpg" alt="Haba Tonka"></div>
+                                <span class="ingredient-name">Haba Tonka</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Arce.jpg" alt="Arce"></div>
+                                <span class="ingredient-name">Arce</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Ambroxan.jpg" alt="Ambroxan"></div>
+                                <span class="ingredient-name">Ambroxan</span>
+                            </div>
+                            <div class="ingredient-item">
+                                <div class="ingredient-icon"><img src="../Imagenes_Notas_Olfativas/Pachulí.jpg" alt="Pachulí"></div>
+                                <span class="ingredient-name">Pachulí</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordes Principales -->
+                <div class="accords-container">
+                    <h3 class="accords-title">Acordes Principales</h3>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Amaderado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 100%; background: #8d6e63;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cálido Especiado</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 95%; background: #d35400;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Aromático</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 90%; background: #2e86c1;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Cacao / Dulce</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 85%; background: #6e2c00;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Ámbar</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 80%; background: #e67e22;"></div></div>
+                    </div>
+                    <div class="accord-bar-wrapper">
+                        <span class="accord-label">Lavanda</span>
+                        <div class="accord-bar-bg"><div class="accord-bar-fill" style="width: 70%; background: #8e44ad;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Ocasiones de Uso Recomendadas -->
+                <div class="occasions-section" style="margin-top: 35px; padding-top: 25px; border-top: 1px solid var(--border-color);">
+                    <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-primary); margin-bottom: 18px; font-weight: 700;">
+                        <i data-lucide="compass" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 6px; color: var(--accent-color, #c5a059);"></i>
+                        Ocasiones de Uso Recomendadas
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 15px;">
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="moon" style="width: 20px; height: 20px; color: #c5a059; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Salidas Nocturnas</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Presencia oscura e intensa</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="flame" style="width: 20px; height: 20px; color: #e74c3c; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Citas y Encuentros</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Magnético y seductor</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="award" style="width: 20px; height: 20px; color: #f39c12; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Eventos Formales</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Elegancia contemporánea</div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 10px; text-align: center;">
+                            <i data-lucide="snowflake" style="width: 20px; height: 20px; color: #5dade2; margin-bottom: 6px;"></i>
+                            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Otoño e Invierno</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Estela cálida duradera</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles de Compra -->
+                <div class="purchase-controls" style="margin-top: 30px; display: flex; gap: 15px; align-items: center;">
+                    <input type="number" class="quantity-selector" value="1" min="1" style="width: 70px; padding: 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-primary); text-align: center;">
+                    <button class="add-to-cart-btn" style="flex-grow: 1; padding: 18px 40px; font-size: 16px;">AGREGAR AL CARRITO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer></footer>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/components.js?v=10"></script>
+    <script src="../js/product_manager.js?v=4"></script>
+    <script src="../js/cart.js?v=2"></script>
+</body>
+</html>

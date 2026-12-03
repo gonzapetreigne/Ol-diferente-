@@ -64,7 +64,12 @@ const ALIASES = {
     'victoria\'s secret love addict': 'vs love addict',
     'amber romance': 'vs amber romance',
     'victoria\'s secret amber romance': 'vs amber romance',
-    'al wataniah sabah al ward': 'sabah al ward'
+    'al wataniah sabah al ward': 'sabah al ward',
+    'lattafa musamam': 'lattafa musamam black intense',
+    'musamam': 'lattafa musamam black intense',
+    'musamam black intense': 'lattafa musamam black intense',
+    'musaman black intense': 'lattafa musamam black intense',
+    'lattafa musaman black intense': 'lattafa musamam black intense'
 };
 
 async function downloadFromGoogleDrive(fileId) {
@@ -344,6 +349,16 @@ async function syncCatalog() {
             stock: finalStock
         });
     });
+
+    // Alias canónico en la web cuando el Drive aún figura como "Lattafa Musamam"
+    const musamamEntry = inventoryUpdates.find(u => u.name.toLowerCase() === 'lattafa musamam');
+    if (musamamEntry && !seenNames.has('lattafa musamam black intense')) {
+        seenNames.add('lattafa musamam black intense');
+        inventoryUpdates.push({
+            name: 'Lattafa Musamam Black Intense',
+            stock: musamamEntry.stock
+        });
+    }
 
     try {
         const res = await fetch(`${env.SUPABASE_URL}/rest/v1/inventory?on_conflict=name`, {

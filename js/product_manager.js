@@ -218,6 +218,7 @@ const NOTAS_OLFATIVAS = {
     "Frutos del Bosque": "Imagenes_Notas_Olfativas/Frutos del bosque.jpg",
     "Cereza Negra": "Imagenes_Notas_Olfativas/Cereza negra.jpg",
     "Vaina de Cacao": "Imagenes_Notas_Olfativas/Cáscara de cacao.jpg",
+    "Arce": "Imagenes_Notas_Olfativas/Arce.jpg",
     "lavanda": "Imagenes_Notas_Olfativas/Lavanda.jpg",
     "canela": "Imagenes_Notas_Olfativas/Canela.jpg",
     "mandarina": "Imagenes_Notas_Olfativas/Mandarina.jpg",
@@ -290,6 +291,7 @@ const SEASONS_DATA = {
     "khamrah-dukhan.html": { winter: 100, autumn: 95, spring: 35, summer: 10 },
     "vintage-radio.html": { winter: 80, autumn: 95, spring: 85, summer: 60 },
     "lattafa-his-confession.html": { winter: 90, autumn: 95, spring: 60, summer: 25 },
+    "lattafa-musamam-black-intense.html": { winter: 100, autumn: 95, spring: 55, summer: 20 },
     
     // Femeninas / Unisex
     "lattafa-teriaq.html": { winter: 100, autumn: 95, spring: 50, summer: 20 },
